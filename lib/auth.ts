@@ -51,7 +51,7 @@ function readSessionToken(token: string | undefined) {
   const good = Buffer.from(sign(payload));
   if (sig.length !== good.length || !timingSafeEqual(sig, good)) return null;
   const [userId, exp] = payload.split(".");
-  if (!userId || Number(exp) < Date.now() / 1000) return null;
+  if (!userId || !/^\d+$/.test(exp ?? "") || !Number.isSafeInteger(Number(exp)) || Number(exp) <= Date.now() / 1000) return null;
   return userId;
 }
 
