@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  role      String   @default("OPERATOR")
+
+  @@map("users")
+}
+
+model Task {
+  id        String   @id @default(uuid())
+  title     String
+  tag       String   @default("GENERAL")
+  tagColor  String   @default("purple")
+  note      String   @default("")
+  progress  Int      @default(0)
+  position  Int      @default(0)
+  assignees String   @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  status    String   @default("PENDING")
+
+  @@map("tasks")
+}
+
+
