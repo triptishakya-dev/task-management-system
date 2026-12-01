@@ -1,16 +1,52 @@
 import type { ReactNode } from "react";
-import { TodoWorkspaceFrame } from "./workspace-frame";
+import { Card, Header, Metric } from "../admin/_components";
 
-type Card = { title: string; detail: string; tone: "purple" | "blue" | "amber" | "green" };
+type CardItem = { title: string; detail: string; tone: "purple" | "blue" | "amber" | "green" };
 
-export function TodoStaticPage({ eyebrow = "WORKSPACE", title, description, cards, children }: { eyebrow?: string; title: string; description: string; cards: Card[]; children?: ReactNode }) {
-  return <TodoWorkspaceFrame><div className="todo-page todo-static">
-    <header className="todo-static-header"><div><p>{eyebrow}</p><h1>{title}</h1><span>{description}</span></div><button className="admin-button">+ CREATE</button></header>
-    <div className="todo-static-metrics"><div><span>ACTIVE</span><b>{cards.length}</b></div><div><span>UPDATED</span><b>Today</b></div><div><span>WORKSPACE</span><b>REDS</b></div></div>
-    <section className="todo-static-grid">{cards.map((card) => <article key={card.title} className={`todo-static-card ${card.tone}`}><span className="todo-card-dot" /><h2>{card.title}</h2><p>{card.detail}</p><button>Open →</button></article>)}</section>{children}
-  </div></TodoWorkspaceFrame>;
+const TONE_COLOR: Record<CardItem["tone"], string> = {
+  purple: "var(--brand)",
+  blue: "#2563eb",
+  amber: "#d97706",
+  green: "#059669",
+};
+
+/** Read-only summary screens for workspace sections that have no live data yet. */
+export function TodoStaticPage({ eyebrow = "WORKSPACE", title, description, cards, children }: { eyebrow?: string; title: string; description: string; cards: CardItem[]; children?: ReactNode }) {
+  return (
+    <div className="ws-page">
+      <Header eyebrow={eyebrow} title={title} description={description} />
+      <div className="admin-grid metrics">
+        <Metric label="ITEMS" value={String(cards.length)} />
+        <Metric label="LAST UPDATED" value="Today" />
+        <Metric label="WORKSPACE" value="REDS" />
+      </div>
+      <div className="admin-grid three" style={{ marginTop: 18 }}>
+        {cards.map((card) => (
+          <Card key={card.title} className="ws-static-card">
+            <span className="board-dot" style={{ background: TONE_COLOR[card.tone] }} aria-hidden="true" />
+            <h2>{card.title}</h2>
+            <p>{card.detail}</p>
+          </Card>
+        ))}
+      </div>
+      {children && <div style={{ marginTop: 18 }}>{children}</div>}
+    </div>
+  );
 }
 
 export function StaticList({ title, items }: { title: string; items: string[] }): ReactNode {
-  return <section className="todo-static-list"><h2>{title}</h2>{items.map((item, index) => <div key={item}><span>{String(index + 1).padStart(2, "0")}</span><b>{item}</b><small>Updated today</small><button>View</button></div>)}</section>;
+  return (
+    <Card title={title}>
+      <ol className="admin-list ws-plain-list">
+        {items.map((item, index) => (
+          <li key={item}>
+            <span>
+              {item}
+              <small>Item {String(index + 1).padStart(2, "0")}</small>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </Card>
+  );
 }
