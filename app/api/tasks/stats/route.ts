@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { STATUSES, type TaskStatus } from "@/lib/tasks";
-export async function GET() { const byStatus = Object.fromEntries(STATUSES.map((status) => [status, 0])) as Record<TaskStatus, number>; const groups = await prisma.task.groupBy({ by: ["status"], _count: { _all: true } }); groups.forEach((group) => { if (STATUSES.includes(group.status as TaskStatus)) byStatus[group.status as TaskStatus] = group._count._all; }); const total = Object.values(byStatus).reduce((sum, value) => sum + value, 0); return NextResponse.json({ total, completed: byStatus.COMPLETED, byStatus }); }
+import { taskScope } from "@/lib/access";
+import { getCurrentUser } from "@/lib/auth";
+import { STATUSES } from "@/lib/tasks";
+export async function GET() { const user = await getCurrentUser(); if (!user) return Response.json({error:"Not signed in"},{status:401}); const groups = await prisma.task.groupBy({by:["status"],where:taskScope(user.id),_count:{_all:true}}); const byStatus=Object.fromEntries(STATUSES.map(s=>[s,groups.find(g=>g.status===s)?._count._all??0])); return Response.json({total:Object.values(byStatus).reduce((a,b)=>a+b,0),completed:byStatus.COMPLETED,byStatus}); }
