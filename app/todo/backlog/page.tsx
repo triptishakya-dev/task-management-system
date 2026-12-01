@@ -1,2 +1,2 @@
-import { TodoStaticPage, StaticList } from "../static-page";
-export default function BacklogPage() { return <TodoStaticPage title="Backlog" description="Plan, prioritize, and prepare upcoming work." cards={[{ title: "Ready for planning", detail: "8 items are ready to move into the next cycle.", tone: "purple" }, { title: "Design queue", detail: "4 interface improvements awaiting review.", tone: "blue" }, { title: "Technical debt", detail: "6 maintenance tasks have been identified.", tone: "amber" }]}>{/* UI only */}<StaticList title="Upcoming items" items={["Refine mission dashboard filters", "Add fleet status alert states", "Document navigation shortcuts"]} /></TodoStaticPage>; }
+import { redirect } from "next/navigation";
+export default function Page() { redirect("/work?view=Backlog"); }
