@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { STATUSES, type TaskStatus } from "@/lib/tasks";
-export async function POST(req: Request) { const body = await req.json().catch(() => null); if (!body || !STATUSES.includes(body.status as TaskStatus) || !Array.isArray(body.orderedIds) || body.orderedIds.some((id: unknown) => typeof id !== "string")) return NextResponse.json({ error: "Provide a valid status and orderedIds array" }, { status: 400 }); const status = body.status as TaskStatus; const orderedIds = body.orderedIds as string[]; if (!orderedIds.length) return NextResponse.json({ ok: true, status, orderedIds }); if (new Set(orderedIds).size !== orderedIds.length) return NextResponse.json({ error: "Task ids must be unique" }, { status: 400 }); const found = await prisma.task.findMany({ where: { status, id: { in: orderedIds } }, select: { id: true } }); if (found.length !== orderedIds.length) return NextResponse.json({ error: "All tasks must exist in the selected status" }, { status: 400 }); await prisma.$transaction(orderedIds.map((id, position) => prisma.task.update({ where: { id }, data: { position } }))); return NextResponse.json({ ok: true, status, orderedIds }); }
+import { getCurrentUser } from "@/lib/auth";
+export async function POST() { const user = await getCurrentUser(); return Response.json({ error: user ? "Use the project issue API at /api/work/issues." : "Not signed in" }, { status: user ? 410 : 401 }); }
+export const PATCH = POST;
+export const PUT = POST;
+export const DELETE = POST;
