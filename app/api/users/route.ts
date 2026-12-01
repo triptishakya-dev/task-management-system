@@ -6,7 +6,9 @@ export const dynamic = "force-dynamic";
 
 // GET /api/users -> registered users (requires an authenticated session)
 export async function GET() {
-  if (!await getCurrentUser()) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  const actor = await getCurrentUser();
+  if (!actor) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (actor.role !== "ADMIN") return NextResponse.json({ error: "Administrator access required" }, { status: 403 });
 
   const users = await prisma.user.findMany({
     select: { id: true, name: true, email: true, role: true, createdAt: true, updatedAt: true },
@@ -18,7 +20,9 @@ export async function GET() {
 
 // POST /api/users -> create a user with an email and password
 export async function POST(request: Request) {
-  if (!await getCurrentUser()) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  const actor = await getCurrentUser();
+  if (!actor) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  if (actor.role !== "ADMIN") return NextResponse.json({ error: "Administrator access required" }, { status: 403 });
 
   const body = await request.json().catch(() => null);
   const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
