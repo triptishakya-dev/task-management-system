@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && next build --webpack",
     "seed": "prisma generate && tsx prisma/seed.ts",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma generate && prisma skills sync || exit 0"
+    "postinstall": "prisma generate && prisma skills sync || exit 0",
+    "test:workflow": "tsx scripts/verify-workflow.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
