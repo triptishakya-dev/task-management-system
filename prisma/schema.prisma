@@ -18,6 +18,13 @@ model User {
   role      String   @default("OPERATOR")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  memberships Membership[]
+  projectMemberships ProjectMember[]
+  assignedTasks Task[] @relation("Assignee")
+  reportedTasks Task[] @relation("Reporter")
+  comments Comment[]
+  notifications Notification[]
+  preferences Json @default("{}")
 
   @@map("users")
 }
@@ -34,6 +41,147 @@ model Task {
   assignees String     @default("[]")
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
+  projectId String?
+  project Project? @relation(fields: [projectId], references: [id])
+  number Int?
+  description String @default("")
+  type String @default("TASK")
+  priority String @default("MEDIUM")
+  labels String[] @default([])
+  component String @default("")
+  dueDate DateTime?
+  estimate Int @default(0)
+  assigneeId String?
+  assignee User? @relation("Assignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  reporterId String?
+  reporter User? @relation("Reporter", fields: [reporterId], references: [id], onDelete: SetNull)
+  parentId String?
+  parent Task? @relation("Hierarchy", fields: [parentId], references: [id])
+  children Task[] @relation("Hierarchy")
+  sprintId String?
+  sprint Sprint? @relation(fields: [sprintId], references: [id])
+  resolvedAt DateTime?
+  version Int @default(0)
+  comments Comment[]
+  events ActivityEvent[]
+  attachments Attachment[]
+
+  @@unique([projectId, number])
+  @@index([projectId, status, position])
+  @@index([sprintId])
 
   @@map("tasks")
+}
+
+model Workspace {
+  id String @id @default(uuid())
+  name String
+  createdAt DateTime @default(now())
+  members Membership[]
+  projects Project[]
+  invitations Invitation[]
+}
+
+model Membership {
+  workspaceId String
+  userId String
+  role String @default("MEMBER")
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([workspaceId, userId])
+}
+
+model Project {
+  id String @id @default(uuid())
+  workspaceId String
+  workspace Workspace @relation(fields: [workspaceId], references: [id])
+  name String
+  key String
+  description String @default("")
+  nextNumber Int @default(0)
+  createdAt DateTime @default(now())
+  members ProjectMember[]
+  tasks Task[]
+  sprints Sprint[]
+  @@unique([workspaceId, key])
+}
+
+model ProjectMember {
+  projectId String
+  userId String
+  role String @default("MEMBER")
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([projectId, userId])
+}
+
+model Invitation {
+  id String @id @default(uuid())
+  workspaceId String
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  email String
+  tokenHash String @unique
+  role String @default("MEMBER")
+  expiresAt DateTime
+  acceptedAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+model Sprint {
+  id String @id @default(uuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id])
+  name String
+  goal String @default("")
+  status String @default("PLANNED")
+  startsAt DateTime?
+  endsAt DateTime?
+  completedAt DateTime?
+  baseline Json @default("[]")
+  result Json @default("[]")
+  tasks Task[]
+  createdAt DateTime @default(now())
+}
+
+model Comment {
+  id String @id @default(uuid())
+  taskId String
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  body String
+  createdAt DateTime @default(now())
+}
+
+model ActivityEvent {
+  id String @id @default(uuid())
+  taskId String
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  actorId String
+  actorName String
+  changes Json
+  createdAt DateTime @default(now())
+  @@index([taskId, createdAt])
+}
+
+model Attachment {
+  id String @id @default(uuid())
+  taskId String
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  name String
+  mime String
+  data Bytes
+  size Int
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message String
+  taskId String?
+  readAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
 }
