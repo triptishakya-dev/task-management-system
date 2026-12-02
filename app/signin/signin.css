@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Audiowide&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap");
+
+.reds-signin {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  min-height: 100dvh;
+  width: 100%;
+  background: #05070d;
+  color: #f4f7ff;
+  font: 16px/1.5 "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.reds-signin *, .reds-signin *::before, .reds-signin *::after { box-sizing: border-box; }
+.reds-signin::before, .reds-signin::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.reds-signin::before {
+  background: radial-gradient(70vw 60vh at 4% -8%, #5bbc556b, transparent 62%), radial-gradient(55vw 55vh at 102% 4%, #38d1ff42, transparent 62%), radial-gradient(65vw 60vh at 88% 108%, #a98bff52, transparent 62%), radial-gradient(45vw 45vh at 6% 104%, #ff4f6d33, transparent 62%);
+}
+.reds-signin::after { background: radial-gradient(circle, #ffffff16 1px, transparent 1.5px) 0 0 / 14px 14px; mask-image: linear-gradient(#000b, #0003); }
+.reds-signin-brand { display: flex; flex-direction: column; justify-content: center; gap: 30px; padding: 64px; min-width: 0; }
+.reds-signin-wordmark { white-space: nowrap; line-height: 1; }
+.reds-signin-wordmark > span { font: 400 clamp(64px, 8vw, 120px)/1 "Audiowide", "Manrope", sans-serif; letter-spacing: .03em; color: #8bf084; text-shadow: 0 0 18px #5bbc55bf, 0 0 2px #b4ffaa99; }
+.reds-signin-wordmark sup { vertical-align: baseline; position: relative; bottom: 10px; margin-left: 5px; font-size: 16px; color: #8bf084; }
+.reds-signin-brand h1 { max-width: 610px; text-wrap: balance; font: 600 clamp(36px, 4vw, 64px)/1.08 "Unbounded", "Manrope", sans-serif; letter-spacing: -.02em; margin: 0; color: #f4f7ff; text-shadow: 0 2px 30px #0006; }
+.reds-signin-intro { max-width: 86%; margin: 0; color: #aab3c8; font-size: 18px; line-height: 1.5; }
+.reds-signin-teams { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; max-width: 520px; width: 100%; margin: 8px 0 0; padding: 0; list-style: none; }
+.reds-signin-teams li { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 15px; text-align: center; }
+.reds-signin-teams b { font-weight: 800; }
+.reds-team-icon {
+  display: grid; place-items: center; width: 76px; height: 76px; border-radius: 23px; border: 1px solid #ffffff3d;
+  background: radial-gradient(120% 80% at 28% -6%, #ffffff6b, transparent 52%), linear-gradient(160deg, color-mix(in srgb, var(--team-color) 48%, transparent), color-mix(in srgb, var(--team-color) 15%, #08101ec2));
+  box-shadow: inset 0 1px 0 #ffffff8c, inset 0 -8px 16px -10px #0009, 0 16px 30px -12px color-mix(in srgb, var(--team-color) 70%, transparent);
+}
+.reds-team-icon svg { width: 34px; height: 34px; color: #fff; filter: drop-shadow(0 0 4px var(--team-color)) drop-shadow(0 0 10px var(--team-color)); }
+.reds-signin-footnote { margin: 0; font-size: 14px; color: #8590a8; }
+.reds-signin-side { display: grid; align-items: center; padding: 64px; min-width: 0; }
+.reds-signin-card {
+  width: 100%; border: 1px solid #ffffff42; border-radius: 30px; padding: 30px;
+  background: linear-gradient(155deg, #ffffff24, #ffffff0a 50%, #ffffff14);
+  backdrop-filter: blur(28px) saturate(1.7); -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  box-shadow: inset 0 1px 0 #ffffff66, 0 40px 80px -30px #000e;
+}
+.reds-signin-card h2 { margin: 0 0 10px; color: #f4f7ff; font: 600 30px/1.1 "Unbounded", "Manrope", sans-serif; letter-spacing: -.04em; }
+.reds-signin-card-intro { margin: 0 0 24px; color: #aab3c8; }
+.reds-signin-form { display: flex; flex-direction: column; }
+.reds-signin-form label { color: #d3daea; font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.reds-signin-form input {
+  width: 100%; height: 46px; border: 1px solid #ffffff29; border-radius: 12px; background: #05070d59; color: #f4f7ff; padding: 0 14px; font: inherit; font-size: 15px; outline: none; margin: 0 0 18px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.reds-signin-form input::placeholder { color: #8892a9; opacity: 1; }
+.reds-signin-form input:focus { border-color: #8bf084b3; box-shadow: 0 0 0 3px #8bf0841f; }
+.reds-signin-form input:autofill { -webkit-text-fill-color: #f4f7ff; box-shadow: 0 0 0 1000px #17211f inset; caret-color: #f4f7ff; }
+.reds-signin-password { position: relative; }
+.reds-signin-password input { padding-right: 48px; }
+.reds-password-toggle { position: absolute; top: 4px; right: 5px; display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 8px; background: transparent; color: #aab3c8; cursor: pointer; }
+.reds-password-toggle:hover { color: #f4f7ff; background: #ffffff0a; }
+.reds-password-toggle svg { width: 20px; height: 20px; }
+.reds-signin-submit { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border: 1px solid #c8ffbe80; border-radius: 14px; background: linear-gradient(#8ff08a, #43b34f); box-shadow: inset 0 1px 0 #ffffff70, 0 8px 24px #5bbc5526; color: #03170a; font: 700 15px/1.5 "Manrope", sans-serif; cursor: pointer; transition: filter .15s, box-shadow .15s; }
+.reds-signin-submit:hover { filter: brightness(1.08); box-shadow: inset 0 1px 0 #ffffff70, 0 8px 30px #5bbc5540; }
+.reds-signin-submit:disabled { opacity: .65; cursor: wait; }
+.reds-signin-account, .reds-signin-help { color: #aab3c8; font-size: 14px; line-height: 1.5; margin: 14px 0 0; }
+.reds-signin-account a { color: #8bf084; text-decoration: none; margin-left: 4px; }
+.reds-signin-account a:hover { text-decoration: underline; }
+.reds-signin-help { margin-top: 10px; }
+.reds-signin-error { color: #ffd1d9; border: 1px solid #ff839b4d; background: #aa294329; border-radius: 10px; padding: 12px; font-size: 14px; margin-bottom: 18px; }
+.reds-signin :focus-visible { outline: 2px solid #8bf084; outline-offset: 4px; }
+@media (min-width: 1600px) { .reds-signin-side { padding-inline: 80px; } .reds-signin-card { max-width: 560px; justify-self: center; } }
+@media (max-width: 1100px) { .reds-signin-brand, .reds-signin-side { padding: 40px; } .reds-signin-brand { gap: 26px; } .reds-signin-card { padding: 26px; } .reds-signin-brand h1 { font-size: clamp(34px, 4vw, 48px); } .reds-signin-intro { max-width: 100%; } }
+@media (max-width: 800px) { .reds-signin { grid-template-columns: 1fr; } .reds-signin-brand { padding: 40px 28px 24px; gap: 24px; align-items: center; text-align: center; } .reds-signin-wordmark > span { font-size: 76px; } .reds-signin-brand h1 { max-width: 560px; font-size: clamp(30px, 6vw, 44px); } .reds-signin-intro { max-width: 480px; font-size: 16px; } .reds-signin-teams { max-width: 440px; gap: 18px 12px; } .reds-team-icon { width: 58px; height: 58px; border-radius: 18px; } .reds-team-icon svg { width: 28px; height: 28px; } .reds-signin-teams li { font-size: 13px; } .reds-signin-footnote { display: none; } .reds-signin-side { padding: 16px 24px 40px; } .reds-signin-card { max-width: 480px; justify-self: center; border-radius: 24px; } }
+@media (max-width: 380px) { .reds-signin-brand { padding-inline: 20px; } .reds-signin-side { padding-inline: 16px; } .reds-signin-card { padding: 24px 20px; } .reds-signin-teams li { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .reds-signin * { transition: none !important; } }
